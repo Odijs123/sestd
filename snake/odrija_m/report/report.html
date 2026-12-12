@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-learning čūskas eksperimentu atskaite</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:1180px;margin:2rem auto;padding:0 1rem;color:#172033}
+h1,h2{line-height:1.2} figure{margin:1rem 0 2.5rem} img{max-width:100%;height:auto;border:1px solid #d5dce5}
+figcaption{margin-top:.6rem} table{border-collapse:collapse;width:100%;margin:1rem 0 2rem}
+td,th{border:1px solid #d5dce5;padding:.45rem;text-align:right}th:first-child,td:first-child{text-align:left}
+thead{background:#eef2f7} .note{background:#f1f5f9;padding:1rem;border-left:4px solid #2563eb}
+</style>
+</head>
+<body>
+<h1>Čūska, kas mācās — Q-learning eksperimenti</h1>
+<p>Treniņa spēļu skaits katram eksperimentam redzams tabulā. Treniņa vides sēklas sākas no 1000; Q vērtību atjaunošanai izmantotas tikai treniņa sēklas, nevis turnīra sēklas 42–61.</p>
+<div class="note"><strong>Galvenais rezultāts.</strong> Turnīram izvēlēts E1: vidēji 16.58 āboli, vienādi sverot karte_1–karte_3 un izmantojot turnīra sēklas 42–61.</div>
+<h2>Eksperimentu rezultāti</h2>
+<table><thead><tr><th>ID</th><th>Izmaiņa</th><th>Treniņa kartes</th><th>Spēles</th><th>Labākā validācija</th><th>Pēdējo 100 spēļu vid.</th><th>Turnīra vidējais (karte_1–karte_3)</th></tr></thead><tbody><tr><th>E1</th><td>Bāze: basic_features, karte_1, ε=0,1</td><td>karte_1</td><td>3000</td><td>16.27</td><td>9.03</td><td>16.58</td></tr><tr><th>E2</th><td>+ epsilon samazināšana</td><td>karte_1</td><td>3000</td><td>10.33</td><td>18.42</td><td>8.32</td></tr><tr><th>E3</th><td>+ relatīvās ābola pazīmes</td><td>karte_1</td><td>3000</td><td>12.00</td><td>17.70</td><td>8.93</td></tr><tr><th>E4</th><td>+ attālums līdz šķērslim</td><td>karte_1</td><td>3000</td><td>5.73</td><td>14.68</td><td>6.38</td></tr><tr><th>E5</th><td>+ treniņš kartēs 1–3</td><td>karte_1, karte_2, karte_3</td><td>3000</td><td>8.13</td><td>6.62</td><td>8.88</td></tr><tr><th>E6</th><td>+ α=0,05 un γ=0,95</td><td>karte_1, karte_2, karte_3</td><td>3000</td><td>9.27</td><td>6.98</td><td>8.63</td></tr><tr><th>E7</th><td>basic_features + treniņš kartēs 1–3</td><td>karte_1, karte_2, karte_3</td><td>9000</td><td>19.00</td><td>4.40</td><td>16.48</td></tr></tbody></table>
+<h2>Gala salīdzinājums (vidējie apēstie āboli)</h2>
+<table><thead><tr><th>Aģents</th><th>karte_1</th><th>karte_2</th><th>karte_3</th><th>karte_4</th><th>karte_5</th><th>karte</th></tr></thead><tbody><tr><th>Nejaušais</th><td>0.00</td><td>0.00</td><td>0.05</td><td>0.15</td><td>0.00</td><td>0.05</td></tr><tr><th>Bāzes Q</th><td>23.20</td><td>16.45</td><td>10.10</td><td>3.15</td><td>0.90</td><td>11.65</td></tr><tr><th>Labākais Q (E1)</th><td>23.20</td><td>16.45</td><td>10.10</td><td>3.15</td><td>0.90</td><td>11.65</td></tr></tbody></table>
+<h2>1. Mācīšanās līkne</h2>
+<p>Slīdošais vidējais mazina atsevišķu nejaušu spēļu svārstības; līknes ļauj salīdzināt, kā katrs atsevišķais uzlabojums mainīja progresu (skat. <a href="#fig1">1. attēlu</a>).</p>
+<figure id="fig1"><img src="images/01_learning.svg" alt="Mācīšanās līkne katram eksperimentam"><figcaption><strong>1. attēls.</strong> Āboli spēlē un 50 spēļu slīdošais vidējais katram Q-learning eksperimentam.</figcaption></figure>
+<h2>2. Čūska pēc 10, 100 un 1000 spēlēm</h2>
+<p>Katrs panelis rāda izvēlētās tabulas stāvokli pēc norādītā treniņa apjoma, novērtējot to atsevišķā raundā kartē karte_1 (skat. <a href="#fig2">2. attēlu</a>).</p>
+<figure id="fig2"><img src="images/02_snapshots.svg" alt="Čūskas stāvoklis pēc 10, 100 un 1000 spēlēm"><figcaption><strong>2. attēls.</strong> Čūska, sienas un ābols pēc dažādiem apmācības kontrolpunktiem.</figcaption></figure>
+<h2>3. Nejaušais, bāzes un labākais aģents</h2>
+<p>Vidējie rezultāti parādīti visās piecās kopīgajās kartēs un arī paša veidotajā kartē, kurā modelis netika trenēts (skat. <a href="#fig3">3. attēlu</a>).</p>
+<figure id="fig3"><img src="images/03_comparison.svg" alt="Aģentu vidējie rezultāti dažādās kartēs"><figcaption><strong>3. attēls.</strong> Atskaites punkta, `basic_features` bāzes Q tabulas un turnīra kartēs izvēlētā modeļa vidējais ābolu skaits.</figcaption></figure>
+<h2>4. Nāves iemesli</h2>
+<p>Diagramma nošķir sadursmi ar sienu vai kartes malu, sadursmi ar ķermeni un riņķošanu/bada nāvi; katras kartes rezultāti ir sadalīti pa trim aģentiem (skat. <a href="#fig4">4. attēlu</a>).</p>
+<figure id="fig4"><img src="images/04_deaths.svg" alt="Nāves iemesli katrai kartei un aģentam"><figcaption><strong>4. attēls.</strong> Nāves iemesli kā daļa no 20 novērtēšanas spēlēm katrā kartē.</figcaption></figure>
+<h2>5. Nāves vietu siltumkarte</h2>
+<p>Siltākas šūnas norāda biežākās labākā Q aģenta nāves vietas; sienas ir attēlotas tumši pelēkas (skat. <a href="#fig5">5. attēlu</a>).</p>
+<figure id="fig5"><img src="images/05_heatmap.svg" alt="Nāves vietu siltumkarte dažādās kartēs"><figcaption><strong>5. attēls.</strong> Nāves pozīciju biežums uz katras kartes laukuma.</figcaption></figure>
+<h2>Ko rāda eksperimenti</h2>
+<ul>
+<li>E1 ir bāzes Q tabula ar 11 `basic_features` pazīmēm un tikai karte_1 apmācību; E2 maina tikai ε grafiku.</li>
+<li>E3 pievieno ābola novietojumu attiecībā pret čūskas virzienu; E4 pievieno lokālu attālumu līdz šķērslim, neveicot ceļa meklēšanu.</li>
+<li>E5 trenē tās pašas pazīmes kartēs 1–3; E6 salīdzina mazāku α un lielāku γ.</li>
+<li>E7 atsevišķi pārbauda `basic_features` bāzi, trenējot to visās trīs kartēs ilgāk.</li>
+<li>karte_4, karte_5 un paša veidotā karte nav izmantotas E5–E7 treniņā. Rezultāts tajās mēra pazīmju pārnesi, nevis iegaumētu maršrutu.</li>
+</ul>
+<p class="note">Nāves iemesli ir noteikti pēc gājiena, kas pabeidz spēli. Laika limita vai apļa pārtraukums tiek ieskaitīts riņķošanas kategorijā.</p>
+</body>
+</html>

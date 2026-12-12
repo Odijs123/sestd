@@ -26,4 +26,10 @@ env/
 #/blackjack/
 /imdb/
 /signs/
-/snake/
+/snake/*
+!/snake/odrija_m/
+/snake/odrija_m/report/*
+!/snake/odrija_m/report/report.html
+!/snake/odrija_m/report/results.json
+!/snake/odrija_m/report/images/
+!/snake/odrija_m/report/images/*.svg
